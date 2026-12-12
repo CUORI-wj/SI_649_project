@@ -241,3 +241,26 @@ footer { border-top: 1px solid var(--line); background: var(--surface); }
 .acc-bar { height: .45rem; margin: .3rem 0 .2rem; border-radius: 2px; background: #e2dfd3; overflow: hidden; }
 .acc-bar span { display: block; height: 100%; background: var(--accent); }
 #weight-chart { margin-top: .3rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .restaurant,
+  .restaurant button,
+  .rule-toggle button {
+    transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+  }
+
+  .restaurant button:active,
+  .rule-toggle button:active {
+    transform: translateY(1px);
+  }
+
+  .restaurant .later:not([hidden]),
+  .reveal:not([hidden]) {
+    animation: reveal-result 260ms ease-out both;
+  }
+}
+
+@keyframes reveal-result {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
