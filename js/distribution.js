@@ -181,9 +181,11 @@ function draw() {
 
         // Opening-pair marker, only after the reader has made a choice
         if (state.choice != null && g.col === openCol && openGap >= lo && openGap <= hi) {
-            const callout = 'Opening pair ' + d3.format('+.2f')(openGap);
+            const callout = 'Opening pair · ' + d3.format('+.2f')(openGap) + ' ★';
             // Flip the label to the right when it would run into the y-axis
-            const side = openGap < 0 && x(openGap) - 8 - callout.length * 7 > left + 30 ? -1 : 1;
+            const markerX = x(openGap);
+            const [xMin, xMax] = x.range();
+            const side = markerX - xMin > xMax - markerX ? -1 : 1;
             const mark = area.append('g').attr('class', 'opening-gap').attr('aria-hidden', 'true');
             mark.append('line')
                 .attr('x1', x(openGap)).attr('x2', x(openGap))
@@ -197,7 +199,7 @@ function draw() {
                 .attr('stroke-width', 2);
             mark.append('text')
                 .attr('class', 'callout')
-                .attr('x', x(openGap) + side * 8)
+                .attr('x', markerX + side * 10)
                 .attr('y', 8)
                 .attr('text-anchor', side < 0 ? 'end' : 'start')
                 .text(callout);

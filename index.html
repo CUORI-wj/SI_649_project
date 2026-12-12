@@ -7,7 +7,7 @@
   <title>Will the Higher-Rated Restaurant Stay Ahead?</title>
   <link rel="icon" href="data:,">
   <!-- Link to external CSS -->
-  <link rel="stylesheet" href="css/style.css?v=20261212-motion">
+  <link rel="stylesheet" href="css/style.css?v=20261212-edit">
 </head>
 <body>
   <a class="skip" href="#main">Skip to story</a>
@@ -15,7 +15,7 @@
     <div class="shell mast-inner">
       <a href="#main" class="brand">The Rating Question</a>
       <nav aria-label="Story sections">
-        <a href="#choice">Your pick</a><a href="#distribution">The odds</a><a href="#patterns">Close calls</a><a href="#rules">A better score</a><a href="#takeaway">How to choose</a>
+        <a href="#choice">Your pick</a><a href="#distribution">Rating gaps</a><a href="#patterns">Review counts</a><a href="#rules">Decision rules</a><a href="#takeaway">Findings</a>
       </nav>
     </div>
   </header>
@@ -27,9 +27,7 @@
         <p class="byline">By Shunyao Huang, Wenjun Yao, and Yizhou Li</p>
         <p class="source-line" id="source-line">Data: Yelp Open Dataset</p>
         <div class="lede">
-          <p>When two restaurants look equally tempting, the star rating usually breaks the tie. Those stars matter to restaurants, too. A study of Seattle restaurants found that one extra star on Yelp led to a 5 to 9 percent rise in revenue for independent restaurants (<a href="#source-luca">Luca, 2016</a>).</p>
-          <p>But a rating only summarizes past reviews. Is a 4.6 from 20 reviews really a better bet than a 4.3 from 350? We analyzed <span data-stat="reviews">3.7 million</span> Yelp reviews of restaurants to see how often the higher-rated restaurant keeps its lead once new diners weigh in.</p>
-          <p class="lede-cue">Start with a real pair from the data. Pick the one you would choose.</p>
+          <p>We analyzed <span data-stat="reviews">3.7 million</span> Yelp restaurant reviews to see how often the higher-rated restaurant kept its lead in the following year.</p>
         </div>
       </div>
       <div class="choice-panel panel">
@@ -58,9 +56,8 @@
     <section class="story-section" id="distribution" aria-labelledby="distribution-title">
       <div class="section-copy">
         <h2 id="distribution-title" tabindex="-1">Most of the time, the higher rating holds</h2>
-        <p>Was that pair typical? To find out, we ran the same test on every comparable pair in the data. We matched restaurants in the same city that share a cuisine label on Yelp. Each needed at least <span data-stat="minHistory">20</span> reviews before <span data-stat="cutoff">January 1, 2021</span> and at least <span data-stat="minFollowup">10</span> new reviews in the <span data-stat="months">12</span> months after. In each pair, the restaurant with the higher average going in is the <strong>leader</strong> and the other is the <strong>challenger</strong>. Then we checked which one earned the higher average from the new reviews.</p>
-        <p>That gave us <span data-stat="pairs">176,397</span> pairs drawn from <span data-stat="restaurants">7,378</span> eligible restaurants.</p>
-        <p>The chart below shows how far apart each pair finished, split by the size of the leader’s head start. Blue bars to the right of zero are pairs where the leader stayed ahead. Orange bars to the left are pairs where the challenger overtook it.</p>
+        <p>We paired restaurants in the same city that shared a cuisine label on Yelp. Each needed at least <span data-stat="minHistory">20</span> reviews before <span data-stat="cutoff">January 1, 2021</span> and at least <span data-stat="minFollowup">10</span> new reviews in the <span data-stat="months">12</span> months after. The <strong>leader</strong> is the restaurant with the higher average at the start.</p>
+        <p>The comparison covered <span data-stat="pairs">176,397</span> pairs from <span data-stat="restaurants">7,378</span> eligible restaurants.</p>
       </div>
       <figure class="result-callout">
         <figcaption>Share of initial leaders that stayed ahead</figcaption>
@@ -73,35 +70,30 @@
       <div class="panel distribution-panel">
         <div class="panel-heading">
           <h3>How far apart each pair finished</h3>
-          <p class="muted">The leader’s average from new reviews minus the challenger’s, in stars. Bar height is the share of pairs in that panel. All three panels share the same axes.</p>
+          <p class="muted">Negative gaps mean the original leader fell behind. All three panels use the same scales.</p>
         </div>
         <div id="gap-chart" class="viz"></div>
         <p class="chart-axis-title">Leader’s new-review average minus challenger’s (stars)</p>
         <p id="gap-summary" class="small" aria-live="polite"></p>
         <p id="gap-example" class="small" hidden></p>
       </div>
-      <div class="section-copy section-after">
-        <p>With an initial gap under a quarter star, the original leader held on in a little over half the pairs. A lead of half a star or more held in nine out of ten.</p>
-        <p class="story-bridge">When the lead starts that small, the number of reviews behind it becomes worth a closer look.</p>
-      </div>
     </section>
 
     <section class="story-section" id="patterns" aria-labelledby="patterns-title">
       <div class="section-copy">
         <h2 id="patterns-title" tabindex="-1">In a close race, the review count matters</h2>
-        <p>Why is a small lead so fragile? Part of the answer is chance. An average built on 20 reviews can swing on a few delighted or disappointed customers, while one built on 300 barely moves. When a restaurant’s rating is high partly by luck, new reviews tend to pull it back toward typical. Statisticians call this regression to the mean. People also tend to trust small samples more than they should, a habit Tversky and Kahneman named “belief in the law of small numbers” (<a href="#source-tversky">1971</a>).</p>
-        <p>If chance is part of the story, leaders with fewer reviews should be overtaken more often. The grid below sorts every pair two ways: by the leader’s head start (columns) and by the leader’s review count compared with the challenger’s (rows). Reading down a column compares leaders with the same head start.</p>
+        <p>A single review has more influence on an average of 20 ratings than on an average of 300. We compared reversal rates among restaurants that started with similar leads but had different review counts.</p>
       </div>
       <div class="heat-panel panel">
         <div class="panel-heading">
           <h3>How often was the leader overtaken?</h3>
-          <p class="muted">Columns show the leader’s head start. Rows compare the leader’s review count with the challenger’s. Select two cells in the same column to compare them.</p>
+          <p class="muted">Choose two cells in one column to compare review counts at the same initial rating gap.</p>
         </div>
         <div id="heat-chart" class="viz"></div>
         <div class="heat-legend" aria-label="Share of leaders overtaken"><span class="legend-title">Share overtaken</span><span>0%</span><div id="heat-scale"></div><span id="scale-high">Higher</span><span id="sparse-key" class="sparse-key" hidden>Small sample</span></div>
         <div class="column-summary">
           <h4>Share overtaken as the head start grows</h4>
-          <p class="small muted">Each line is one row of the grid. Select a point to compare it with others at the same head start.</p>
+          <p class="small muted">Each line follows one review-count group across the three rating gaps.</p>
         </div>
         <div id="column-chart" class="viz"></div>
         <div class="column-summary">
@@ -118,8 +110,8 @@
     <section class="story-section" id="rules" aria-labelledby="rules-title">
       <div class="section-copy">
         <h2 id="rules-title" tabindex="-1">Weighing review counts helps, but only a little</h2>
-        <p>If small samples mislead, one fix is to discount ratings that rest on few reviews. A common way to do this is a weighted, or “Bayesian,” average (<a href="#source-miller">Miller, 2014</a>). Each restaurant’s rating is blended with a benchmark, and the blend leans toward the benchmark when reviews are few. Our benchmark is the average rating of restaurants with the same cuisine. The blend works as if every restaurant had <span data-stat="weight">10</span> extra reviews at the benchmark rating.</p>
-        <p>We call this the <strong>rating + review count</strong> rule and compare it with the <strong>rating only</strong> rule, which simply picks the leader. We chose the weight using pairs from <span data-stat="trainYear">2020</span> and tested both rules on pairs from <span data-stat="testYear">2021</span>, so the test data never shaped the rule.</p>
+        <p>The <strong>rating only</strong> rule picks the restaurant with the higher starting average. The <strong>rating + review count</strong> rule adds the equivalent of <span data-stat="weight">10</span> reviews at the cuisine’s average rating. That adjustment has more influence when a restaurant has fewer reviews (<a href="#source-miller">Miller, 2014</a>).</p>
+        <p>We chose the weight with <span data-stat="trainYear">2020</span> pairs and tested both rules on <span data-stat="testYear">2021</span> pairs.</p>
         <p id="rules-example"></p>
       </div>
       <div class="rules-panel panel">
@@ -166,25 +158,20 @@
         </section>
       </div>
       <div class="section-copy section-after">
-        <p>Across all <span data-stat="scored">176,025</span> scored pairs, though, the gain is small: <span data-stat="gainCount">289</span> more correct picks, or <span data-stat="gainPts">0.16</span> percentage points. The two rules disagreed on just <span data-stat="differentShare">1.7%</span> of pairs, and <span data-stat="closeShareOfDifferent">98.6%</span> of those disagreements were races closer than a quarter star. Even when they disagreed, the review-count rule was right only <span data-stat="countWinShare">54.9%</span> of the time.</p>
+        <p>Among pairs where the rules chose different restaurants, <span data-stat="closeShareOfDifferent">98.6%</span> started less than a quarter star apart.</p>
         <p id="subgroup"></p>
       </div>
     </section>
 
     <section class="takeaway" id="takeaway" aria-labelledby="takeaway-title">
-      <h2 id="takeaway-title" tabindex="-1">The takeaway</h2>
-      <ol class="rules-of-thumb">
-        <li><strong>A lead of half a star or more is a good bet.</strong> That leader stayed ahead in <span data-stat="aheadWide">90%</span> of pairs, whatever the review counts.</li>
-        <li><strong>Within a quarter star, it is close to a coin toss.</strong> The leader stayed ahead only <span data-stat="aheadClose">57.4%</span> of the time, and <span data-stat="aheadCloseFewer">52.3%</span> when it had less than half as many reviews as its rival.</li>
-        <li><strong>Review counts are a tiebreaker, not a trump card.</strong> Accounting for them changed the pick in only <span data-stat="differentShare">1.7%</span> of pairs and added <span data-stat="gainPts">0.16</span> percentage points of accuracy. When ratings are this close, the stars alone cannot settle it.</li>
-      </ol>
-      <h3>What this can’t tell you</h3>
-      <p>These results describe how later Yelp reviewers rated restaurants in the markets included in the Yelp Open Dataset, among restaurants with at least <span data-stat="minHistory">20</span> earlier and <span data-stat="minFollowup">10</span> later reviews. They show which restaurant earned the higher average from new reviews, not which one you would enjoy more. Many restaurants appear in more than one pair, so the pairs are not independent. Both study years fall during the COVID-19 pandemic, when restaurants and their customers changed in ways these data cannot separate. Our averages come from individual reviews and can differ from the rounded rating Yelp displays.</p>
+      <h2 id="takeaway-title" tabindex="-1">What the results mean for diners</h2>
+      <p>Start with the rating gap. A lead of at least half a star held in <span data-stat="aheadWide">90%</span> of pairs. Within a quarter star, the leader held on in <span data-stat="aheadClose">57.4%</span> of pairs. That fell to <span data-stat="aheadCloseFewer">52.3%</span> when the leader had less than half as many reviews as its rival.</p>
+      <p>Review counts give you another point of comparison when ratings are close. The count-adjusted rule changed the pick in <span data-stat="differentShare">1.7%</span> of scored pairs and improved accuracy by <span data-stat="gainPts">0.16</span> percentage points overall.</p>
+      <h3>Study limits</h3>
+      <p>The study tracks later Yelp ratings during 2020 and 2021. It covers restaurants in selected markets that received enough new reviews to qualify. A restaurant could appear in multiple pairs, and the study spans the COVID-19 pandemic. Averages computed from reviews may differ from the rounded ratings shown on Yelp.</p>
       <h3>Sources</h3>
       <ul class="sources">
         <li id="source-yelp">Yelp. <a href="https://business.yelp.com/data/resources/open-dataset/">Yelp Open Dataset</a>. Reviews dated <span data-stat="coverage">February 16, 2005, to January 19, 2022</span>.</li>
-        <li id="source-luca">Luca, M. (2016). <a href="https://doi.org/10.2139/ssrn.1928601"><cite>Reviews, reputation, and revenue: The case of Yelp.com</cite></a>. Harvard Business School Working Paper 12-016.</li>
-        <li id="source-tversky">Tversky, A., &amp; Kahneman, D. (1971). <a href="https://doi.org/10.1037/h0031322">Belief in the law of small numbers</a>. <cite>Psychological Bulletin, 76</cite>(2), 105–110.</li>
         <li id="source-miller">Miller, E. (2014). <a href="https://www.evanmiller.org/ranking-items-with-star-ratings.html"><cite>Ranking items with star ratings: An approximate Bayesian approach</cite></a>.</li>
         <li>Charts built with <a href="https://d3js.org/">D3.js</a> v7.</li>
       </ul>
@@ -205,8 +192,8 @@
   <script src="https://d3js.org/d3.v7.min.js"></script>
   <!-- Custom D3.js scripts: data.js loads data/story.json, then one file per section -->
   <script type="module" src="js/opening.js?v=20261212-editorial"></script>
-  <script type="module" src="js/distribution.js?v=20261212-editorial"></script>
-  <script type="module" src="js/patterns.js?v=20261212-editorial"></script>
+  <script type="module" src="js/distribution.js?v=20261212-edit"></script>
+  <script type="module" src="js/patterns.js?v=20261212-edit"></script>
   <script type="module" src="js/rules.js"></script>
   <script type="module" src="js/evaluation.js?v=20261212-editorial"></script>
   <script type="module" src="js/stats.js"></script>

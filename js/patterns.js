@@ -375,8 +375,9 @@ function drawReports() {
         });
 
     const [primary, compare] = cells;
+    d3.select('#heat-comparison').classed('awaiting-comparison', !compare);
     if (!compare) {
-        text('heat-comparison', rowPhrases[primary.row] + ' selected. Select another cell in this column to compare.');
+        text('heat-comparison', rowPhrases[primary.row] + ' selected. Choose another cell in this column to compare review counts.');
     } else if (primary.rate == null || compare.rate == null) {
         text('heat-comparison', 'One of the selected groups has no eligible pairs.');
     } else {
