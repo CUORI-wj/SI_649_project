@@ -10,7 +10,6 @@
 // Interactions:
 //   - hover or focus a bar for its exact count (tooltip)
 //   - after the reader picks a restaurant (listen 'choice'), mark the opening pair
-//   - "See how review counts change the odds": announce('explore')
 //
 // Read more:
 //   Linear scales https://d3js.org/d3-scale/linear
@@ -19,7 +18,7 @@
 
 import {
     story, state, n, stars, shareText, AHEAD, OVERTAKEN,
-    text, chart, widthOf, navigate, inspectMarks, announce, listen, onResize
+    text, chart, widthOf, inspectMarks, listen, onResize
 } from './data.js';
 
 
@@ -229,14 +228,3 @@ function draw() {
 draw();
 listen('choice', draw);
 onResize(draw);
-
-
-// ============================================================================
-// INTERACTION: go on to the heatmap
-// ============================================================================
-
-d3.select('#explore').on('click', event => {
-    event.preventDefault();
-    announce('explore');
-    navigate('patterns', 'patterns-title');
-});

@@ -19,7 +19,7 @@
 
 import {
     story, state, n, percent, stars, counts, date, lastDay, palette,
-    text, add, navigate, pairLocation, announce
+    text, add, pairLocation, announce
 } from './data.js';
 
 const pair = story.opener;
@@ -191,9 +191,4 @@ cards.select('button').on('click', (event, chosen) => {
     text('choice-feedback', choiceMessage(index));
     d3.select('#reveal').property('hidden', false);
     announce('choice', index);
-});
-
-d3.select('#see-distribution').on('click', event => {
-    event.preventDefault();
-    navigate('distribution', 'distribution-title');
 });

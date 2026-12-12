@@ -7,13 +7,13 @@
   <title>Will the Higher-Rated Restaurant Stay Ahead?</title>
   <link rel="icon" href="data:,">
   <!-- Link to external CSS -->
-  <link rel="stylesheet" href="css/style.css?v=20261207-section-spacing">
+  <link rel="stylesheet" href="css/style.css?v=20261212-editorial">
 </head>
 <body>
   <a class="skip" href="#main">Skip to story</a>
   <header class="masthead">
     <div class="shell mast-inner">
-      <a href="#main" class="brand"><span aria-hidden="true">✦</span> The Rating Question</a>
+      <a href="#main" class="brand">The Rating Question</a>
       <nav aria-label="Story sections">
         <a href="#choice">Your pick</a><a href="#distribution">The odds</a><a href="#patterns">Close calls</a><a href="#rules">A better score</a><a href="#takeaway">How to choose</a>
       </nav>
@@ -50,7 +50,7 @@
             <div><dt>Overtaken</dt><dd id="opening-reverse" class="metric"></dd></div>
             <div><dt>Tied</dt><dd id="opening-tie" class="metric"></dd></div>
           </dl>
-          <a class="primary" id="see-distribution" href="#distribution">See where this pair landed <span aria-hidden="true">↓</span></a>
+          <p class="story-bridge">This pair is marked in the distribution below.</p>
         </div>
       </div>
     </section>
@@ -59,9 +59,17 @@
       <div class="section-copy">
         <h2 id="distribution-title" tabindex="-1">Most of the time, the higher rating holds</h2>
         <p>Was that pair typical? To find out, we ran the same test on every comparable pair in the data. We matched restaurants in the same city that share a cuisine label on Yelp. Each needed at least <span data-stat="minHistory">20</span> reviews before <span data-stat="cutoff">January 1, 2021</span> and at least <span data-stat="minFollowup">10</span> new reviews in the <span data-stat="months">12</span> months after. In each pair, the restaurant with the higher average going in is the <strong>leader</strong> and the other is the <strong>challenger</strong>. Then we checked which one earned the higher average from the new reviews.</p>
-        <p>That gave us <span data-stat="pairs">176,397</span> pairs drawn from <span data-stat="restaurants">7,378</span> eligible restaurants. The leader stayed ahead in <span data-stat="aheadAll">75.9%</span> of them and was overtaken in <span data-stat="overtakenAll">23.9%</span>. The rest tied.</p>
+        <p>That gave us <span data-stat="pairs">176,397</span> pairs drawn from <span data-stat="restaurants">7,378</span> eligible restaurants.</p>
         <p>The chart below shows how far apart each pair finished, split by the size of the leader’s head start. Blue bars to the right of zero are pairs where the leader stayed ahead. Orange bars to the left are pairs where the challenger overtook it.</p>
       </div>
+      <figure class="result-callout">
+        <figcaption>Share of initial leaders that stayed ahead</figcaption>
+        <dl class="result-strip">
+          <div><dt>Under 0.25 stars</dt><dd data-stat="aheadClose">57.4%</dd></div>
+          <div><dt>0.25 to under 0.50 stars</dt><dd data-stat="aheadMid">71.4%</dd></div>
+          <div><dt>0.50 stars or more</dt><dd data-stat="aheadWide">90%</dd></div>
+        </dl>
+      </figure>
       <div class="panel distribution-panel">
         <div class="panel-heading">
           <h3>How far apart each pair finished</h3>
@@ -73,8 +81,8 @@
         <p id="gap-example" class="small" hidden></p>
       </div>
       <div class="section-copy section-after">
-        <p>The size of the head start matters most. Read down the panels and the bars shift to the right. When the leader started at least half a star ahead, it stayed ahead <span data-stat="aheadWide">90%</span> of the time. With a lead of a quarter to half a star, that fell to <span data-stat="aheadMid">71.4%</span>. When the two were within a quarter star of each other, the leader held on only <span data-stat="aheadClose">57.4%</span> of the time, not much better than a coin toss.</p>
-        <a class="primary" id="explore" href="#patterns">See how review counts change the odds <span aria-hidden="true">↓</span></a>
+        <p>With an initial gap under a quarter star, the original leader held on in a little over half the pairs. A lead of half a star or more held in nine out of ten.</p>
+        <p class="story-bridge">When the lead starts that small, the number of reviews behind it becomes worth a closer look.</p>
       </div>
     </section>
 
@@ -196,11 +204,11 @@
   <!-- D3.js Library -->
   <script src="https://d3js.org/d3.v7.min.js"></script>
   <!-- Custom D3.js scripts: data.js loads data/story.json, then one file per section -->
-  <script type="module" src="js/opening.js"></script>
-  <script type="module" src="js/distribution.js?v=20261207-layout"></script>
-  <script type="module" src="js/patterns.js?v=20261207-layout"></script>
+  <script type="module" src="js/opening.js?v=20261212-editorial"></script>
+  <script type="module" src="js/distribution.js?v=20261212-editorial"></script>
+  <script type="module" src="js/patterns.js?v=20261212-editorial"></script>
   <script type="module" src="js/rules.js"></script>
-  <script type="module" src="js/evaluation.js?v=20261207-layout"></script>
+  <script type="module" src="js/evaluation.js?v=20261212-editorial"></script>
   <script type="module" src="js/stats.js"></script>
 </body>
 </html>

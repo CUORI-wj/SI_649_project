@@ -12,7 +12,6 @@
 //   - click (or Enter/Space) a cell or a dot: select it; a second cell in the same
 //     column is added as a comparison (dashed outline)
 //   - hovering a cell highlights the matching dot, and the other way round
-//   - listen('explore'): reset to the closest-race column
 //
 // Read more:
 //   Band scales https://d3js.org/d3-scale/band
@@ -22,7 +21,7 @@
 
 import {
     story, state, n, percent, points, color, heatMax, rowColors, rowLabelColors, rowPhrases, reviewCounts,
-    text, add, chart, widthOf, indexOfCell, describeCell, inspectMarks, hideTip, pairButtons, listen, onResize
+    text, add, chart, widthOf, indexOfCell, describeCell, inspectMarks, hideTip, pairButtons, onResize
 } from './data.js';
 
 let heatCells;   // the 9 heatmap cell groups (kept so other functions can restyle them)
@@ -401,11 +400,6 @@ function update() {
 selectColumn(0, 0);
 drawHeat();
 update();
-
-listen('explore', () => {
-    selectColumn(0, 0);
-    update();
-});
 
 onResize(() => {
     drawHeat();
