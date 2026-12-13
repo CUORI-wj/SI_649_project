@@ -1,21 +1,5 @@
-// ============================================================================
-// OPENING.JS - Section 1: Make your choice
-// ============================================================================
-// Question: of two real restaurants, which one would you pick?
-//
-// Each restaurant card shows its rating as five stars (partly filled with a
-// clipPath) and its review count as a small bar. After the reader picks one,
-// the cards reveal the later reviews and the share of all pairs that went each way.
-//
-// Interactions:
-//   - "Choose this restaurant" buttons: reveal the result and announce('choice')
-//   - "See where this pair landed": scroll to the distribution chart
-//
-// Read more:
-//   Selections  https://d3js.org/d3-selection
-//   Symbols     https://d3js.org/d3-shape/symbol
-//   Data joins  https://d3js.org/d3-selection/joining
-// ============================================================================
+// Section 1 - the opening pair: two real restaurants, one pick, then the reveal.
+// Ratings are drawn as five clipped stars; review counts as a bar scaled to the busier place.
 
 import {
     story, state, n, percent, stars, counts, date, lastDay, palette,
@@ -25,10 +9,7 @@ import {
 const pair = story.opener;
 const { start, end } = story.periods.validation;
 
-
-// ============================================================================
-// RESTAURANT MARKS: five stars + a review-count bar
-// ============================================================================
+// Restaurant marks: five stars + a review-count bar
 // The numbers are written next to the marks; the marks reinforce the comparison visually.
 
 const star = d3.symbol(d3.symbolStar, 116);
@@ -92,10 +73,7 @@ function restaurantMetrics(parent, rating, count, maxCount, key) {
     add(metrics, 'span', counts(count), 'restaurant-meta');
 }
 
-
-// ============================================================================
-// FEEDBACK TEXT
-// ============================================================================
+// Feedback text
 
 function choiceMessage(index) {
     const chosen = pair.restaurants[index];
@@ -114,10 +92,7 @@ function choiceMessage(index) {
         : picked + ' This time it fell behind: in new reviews, ' + winner.name + ' averaged ' + score + '.';
 }
 
-
-// ============================================================================
-// DRAW
-// ============================================================================
+// Draw
 
 if (story.demo) {
     const source = d3.select('#source-line').text('');
@@ -174,10 +149,7 @@ cards.each(function (restaurant, i) {
 
 text('load-status', 'Initial reviews before ' + date(start) + ' · Follow-up through ' + date(lastDay(end)));
 
-
-// ============================================================================
-// INTERACTIONS
-// ============================================================================
+// Interactions
 
 cards.select('button').on('click', (event, chosen) => {
     const index = pair.restaurants.indexOf(chosen);

@@ -1,30 +1,12 @@
-// ============================================================================
-// DISTRIBUTION.JS - Section 2: How far apart each pair finished
-// ============================================================================
-// Question: was the opening pair typical?
-//
-// Three stacked histograms, one per head-start column. Each bar is the share
-// of pairs whose later gap (leader's new average minus challenger's) fell in
-// that bin. Bars left of zero (orange) = leader overtaken; right (blue) = stayed ahead.
-//
-// Interactions:
-//   - hover or focus a bar for its exact count (tooltip)
-//   - after the reader picks a restaurant (listen 'choice'), mark the opening pair
-//
-// Read more:
-//   Linear scales https://d3js.org/d3-scale/linear
-//   Axes          https://d3js.org/d3-axis
-// ============================================================================
+// Section 2 - how far apart each pair finished, one histogram per head start.
+// Bars left of zero are leaders that were overtaken; bars right of zero are leaders that held on.
 
 import {
     story, state, n, stars, shareText, AHEAD, OVERTAKEN,
     text, chart, widthOf, inspectMarks, listen, onResize
 } from './data.js';
 
-
-// ============================================================================
-// PREPARE THE BINS (once)
-// ============================================================================
+// Prepare THE BINS (once)
 // byInitialGap[col] is a list of counts. The middle bin holds exact ties;
 // bin i is (i - center) steps away from zero.
 
@@ -75,13 +57,10 @@ const opening = story.opener;
 const openCol = story.cells[opening.cell].col;
 const openGap = opening.restaurants[0].later - opening.restaurants[1].later;
 
-
-// ============================================================================
-// DRAW (on load, after a choice, and when the page width changes)
-// ============================================================================
+// Draw (on load, after a choice, and when the page width changes)
 
 function draw() {
-    // ---- Dimensions ----
+    // Dimensions
     const width = Math.max(280, widthOf('gap-chart'));
     const compact = width < 520;
     const wrapNote = width < 340;
@@ -94,14 +73,14 @@ function draw() {
     const axisY = top + (groups.length - 1) * panelHeight + header + plot;
     const height = axisY + 24;
 
-    // ---- Scales ----
+    // Scales
     const x = d3.scaleLinear().domain([lo, hi]).range([left, right]);
     const y = d3.scaleLinear().domain([0, largest]).range([plot, 0]).nice(2);
 
     const svg = chart('gap-chart', width, height,
         'How far apart each pair finished, in three panels by the leader’s head start. Negative values mean the leader was overtaken.');
 
-    // ---- Direction labels ----
+    // Direction labels
     svg.append('text')
         .attr('class', 'dir-label')
         .attr('x', x(0) - 8)
@@ -117,7 +96,7 @@ function draw() {
         .style('fill', AHEAD)
         .text('Leader stayed ahead →');
 
-    // ---- One panel per head-start column ----
+    // One panel per head-start column
     groups.forEach((g, i) => {
         const gap = story.gaps[g.col].toLowerCase();
         const panel = svg.append('g')
@@ -206,13 +185,13 @@ function draw() {
         }
     });
 
-    // ---- Shared x-axis ----
+    // Shared x-axis
     svg.append('g')
         .attr('class', 'axis')
         .attr('transform', `translate(0, ${axisY})`)
         .call(d3.axisBottom(x).ticks(compact ? 5 : 10).tickFormat(v => v > 0 ? '+' + v : d3.format('~g')(v)));
 
-    // ---- Notes under the chart ----
+    // Notes under the chart
     const total = d3.sum(groups, g => g.total);
     text('gap-summary', hidden
         ? 'Not shown: ' + n(hidden) + ' pairs (' + shareText(hidden, total) + ') that finished farther apart than the axis range.'

@@ -6,8 +6,7 @@
   <meta name="description" content="An interactive study of restaurant ratings, review counts, and what happens to Yelp rankings over time.">
   <title>Will the Higher-Rated Restaurant Stay Ahead?</title>
   <link rel="icon" href="data:,">
-  <!-- Link to external CSS -->
-  <link rel="stylesheet" href="css/style.css?v=20261212-edit">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to story</a>
@@ -67,7 +66,7 @@
           <div><dt>0.50 stars or more</dt><dd data-stat="aheadWide">90%</dd></div>
         </dl>
       </figure>
-      <div class="panel distribution-panel">
+      <div class="panel">
         <div class="panel-heading">
           <h3>How far apart each pair finished</h3>
           <p class="muted">Negative gaps mean the original leader fell behind. All three panels use the same scales.</p>
@@ -84,7 +83,7 @@
         <h2 id="patterns-title" tabindex="-1">In a close race, the review count matters</h2>
         <p>A single review has more influence on an average of 20 ratings than on an average of 300. We compared reversal rates among restaurants that started with similar leads but had different review counts.</p>
       </div>
-      <div class="heat-panel panel">
+      <div class="panel">
         <div class="panel-heading">
           <h3>How often was the leader overtaken?</h3>
           <p class="muted">Choose two cells in one column to compare review counts at the same initial rating gap.</p>
@@ -114,7 +113,7 @@
         <p>We chose the weight with <span data-stat="trainYear">2020</span> pairs and tested both rules on <span data-stat="testYear">2021</span> pairs.</p>
         <p id="rules-example"></p>
       </div>
-      <div class="rules-panel panel">
+      <div class="panel">
         <div class="panel-heading">
           <h3 id="pair-title">Restaurant comparison</h3>
           <p class="muted" id="pair-place"></p>
@@ -188,14 +187,12 @@
       <span>SI 649 · Narrative Visualization</span>
     </div>
   </footer>
-  <!-- D3.js Library -->
   <script src="https://d3js.org/d3.v7.min.js"></script>
-  <!-- Custom D3.js scripts: data.js loads data/story.json, then one file per section -->
-  <script type="module" src="js/opening.js?v=20261212-editorial"></script>
-  <script type="module" src="js/distribution.js?v=20261212-edit"></script>
-  <script type="module" src="js/patterns.js?v=20261212-edit"></script>
+  <script type="module" src="js/opening.js"></script>
+  <script type="module" src="js/distribution.js"></script>
+  <script type="module" src="js/patterns.js"></script>
   <script type="module" src="js/rules.js"></script>
-  <script type="module" src="js/evaluation.js?v=20261212-editorial"></script>
+  <script type="module" src="js/evaluation.js"></script>
   <script type="module" src="js/stats.js"></script>
 </body>
 </html>

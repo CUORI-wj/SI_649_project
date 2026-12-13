@@ -1,23 +1,5 @@
-// ============================================================================
-// RULES.JS - Section 4: A better score? (slope chart)
-// ============================================================================
-// Question: if we blend each rating with a cuisine benchmark (the "rating +
-// review count" rule), does the pick change?
-//
-// Slope chart: the left end of each line is the starting score (initial or
-// adjusted, depending on the rule); the right end is the average from later reviews.
-// The dotted line is the cuisine benchmark the adjusted score is pulled toward.
-//
-// Interactions:
-//   - "Rating only" / "Rating + review count" buttons: the starting points slide
-//     to the new score with a transition
-//   - hover or focus a line: tooltip, and the other restaurant fades
-//   - listen('pair'): show a pair picked from an example button elsewhere
-//
-// Read more:
-//   Transitions https://d3js.org/d3-transition
-//   Easing      https://d3js.org/d3-ease
-// ============================================================================
+// Section 4 - a blended score. Each restaurant's starting score on the left, its later average on
+// the right, so switching rules visibly slides the start of each line.
 
 import {
     story, state, n, stars, counts, palette, reduceMotion,
@@ -26,10 +8,7 @@ import {
 
 let slope;   // the elements and scale of the current slope chart, used by positionSlope
 
-
-// ============================================================================
-// LABEL PLACEMENT
-// ============================================================================
+// Label placement
 
 // Keep two endpoint labels at least `spacing` apart, inside [top, bottom]
 function endpointLabels(positions, top, bottom, spacing) {
@@ -42,10 +21,7 @@ function endpointLabels(positions, top, bottom, spacing) {
     return ordered.sort((a, b) => a.i - b.i).map(p => p.y);
 }
 
-
-// ============================================================================
-// SLOPE CHART: create the elements (on a new pair or a resize)
-// ============================================================================
+// Slope chart: create the elements (on a new pair or a resize)
 
 function drawSlope() {
     const pair = state.pair;
@@ -66,7 +42,7 @@ function drawSlope() {
         ' stars from ' + counts(d.initialCount) + ', adjusted ' + stars(d.adjusted) + ', later ' + stars(d.later) +
         ' stars from ' + counts(d.laterCount)).join('. ') + '. Cuisine benchmark ' + stars(pair.prior) + ' stars.');
 
-    // ---- Column headings ----
+    // Column headings
     svg.append('text')
         .attr('class', 'period start-period')
         .attr('x', left)
@@ -79,7 +55,7 @@ function drawSlope() {
         .attr('text-anchor', 'middle')
         .text('Later reviews');
 
-    // ---- Gridlines (skip ones that would collide with the benchmark label) ----
+    // Gridlines (skip ones that would collide with the benchmark label)
     const ticks = svg.selectAll('.grid-line')
         .data(y.ticks(4).filter(t => Math.abs(y(t) - y(pair.prior)) > 16))
         .join('g')
@@ -95,7 +71,7 @@ function drawSlope() {
         .attr('text-anchor', 'middle')
         .text(d3.format('.1f'));
 
-    // ---- Benchmark ----
+    // Benchmark
     const bench = svg.append('g').attr('class', 'benchmark');
     bench.append('line')
         .attr('x1', left).attr('x2', right)
@@ -109,7 +85,7 @@ function drawSlope() {
         .attr('y', y(pair.prior) - 6)
         .text((compact ? 'Benchmark ' : 'Cuisine benchmark ') + stars(pair.prior) + ' ★');
 
-    // ---- One group per restaurant ----
+    // One group per restaurant
     const describe = d => d.name + '\nInitial: ' + stars(d.initial) + ' stars · ' + counts(d.initialCount) +
         '\nAdjusted: ' + stars(d.adjusted) + ' (pulled ' + stars(Math.abs(d.initial - d.adjusted)) + ' toward the benchmark)' +
         '\nLater: ' + stars(d.later) + ' stars · ' + counts(d.laterCount);
@@ -208,10 +184,7 @@ function drawSlope() {
     positionSlope(false);
 }
 
-
-// ============================================================================
-// SLOPE CHART: move the left ends to the current rule's score
-// ============================================================================
+// Slope chart: move the left ends to the current rule's score
 
 function positionSlope(animate) {
     if (!slope) return;
@@ -243,10 +216,7 @@ function positionSlope(animate) {
     move(series.select('.start-count')).attr('y', (d, i) => labels[i] + 13);
 }
 
-
-// ============================================================================
-// RULE TOGGLE + SCORE CARDS
-// ============================================================================
+// Rule toggle + score cards
 
 function updateRule() {
     const pair = state.pair;
@@ -281,10 +251,7 @@ function updateRule() {
 d3.select('#rating-rule').on('click', () => { state.rule = 'rating'; updateRule(); });
 d3.select('#count-rule').on('click', () => { state.rule = 'count'; updateRule(); });
 
-
-// ============================================================================
-// DRAW A PAIR
-// ============================================================================
+// Draw a pair
 
 function drawPair() {
     const pair = state.pair;
@@ -296,10 +263,7 @@ function drawPair() {
     updateRule();
 }
 
-
-// ============================================================================
-// INTRO TEXT: walk through the opening pair
-// ============================================================================
+// Intro text: walk through the opening pair
 
 function rulesExample() {
     const pair = story.opener;

@@ -1,36 +1,9 @@
-// ============================================================================
-// DATA.JS - loads story.json and shares helpers between the chart files
-// ============================================================================
-
-// Linking charts (one chart tells the others that something happened):
+// Loads data/story.json once and exposes what the four chart scripts share: number and date
+// formatting, the palette, the tooltip, the chart-to-chart channel, and resize handling.
 //
-//   import { announce, listen } from './data.js';
-//   announce('pair', pair);                // in the chart where it happens
-//   listen('pair', pair => { ... });       // in every chart that should react
-//
-// The messages used on this page:
-//   'choice'   index (0 or 1) of the restaurant picked in the opening panel
-//   'explore'  the "See how review counts change the odds" link was clicked
-//   'pair'     a restaurant pair to show in the rules section (from an example button)
-//
-// The story object (written by scripts/analyze.py):
-//   story.opener      the opening pair: { restaurants: [leader, challenger], outcome, cell, prior, countPick, ... }
-//                     each restaurant: { name, city, state, initial, initialCount, later, laterCount, adjusted }
-//                     outcome: 'ahead' (leader stayed ahead), 'reverse' (overtaken) or 'tie'
-//   story.gaps        labels of the 3 head-start columns, e.g. '< 0.25'
-//   story.rows        labels of the 3 review-count rows
-//   story.cells       9 heatmap cells: { row, col, total, ahead, reverse, tie, rate, sparse, examples, ... }
-//   story.laterGaps   { step, byInitialGap: [[count per bin], ...] } histogram of the later gap, one per column
-//   story.evaluation  accuracy of the two decision rules, plus example disagreements
-//   story.periods     { development, validation } date ranges
-//   story.weight      the benchmark weight (extra reviews) used by the count rule
-// ============================================================================
+// story.json fields used here: opener, gaps, rows, cells, laterGaps, evaluation, periods, weight.
 
-
-// ============================================================================
-// LOAD THE DATA
-// ============================================================================
-// cache: 'no-cache' makes the browser check for a newer file, so a re-run analysis shows up on reload
+// 'no-cache' makes the browser check for a newer file, so a re-run analysis shows up on reload
 
 export let story;
 try {
@@ -38,14 +11,11 @@ try {
     if (!story?.laterGaps?.byInitialGap || !story.opener) throw new Error('story.json is out of date.');
 } catch (error) {
     d3.select('#load-status')
-        .text('The comparison could not load. Open index.html with Live Server and check that data/story.json is present.');
+        .text('The comparison could not load. Serve the folder over http (see README) and check that data/story.json is present.');
     throw error;
 }
 
-
-// ============================================================================
-// SHARED STATE
-// ============================================================================
+// Shared state
 
 export const state = {
     choice: null,       // restaurant picked in the opening panel
@@ -55,10 +25,7 @@ export const state = {
     rule: 'rating'      // 'rating' or 'count'
 };
 
-
-// ============================================================================
-// FORMATTING
-// ============================================================================
+// Formatting
 
 const number = new Intl.NumberFormat('en-US');
 const pct = new Intl.NumberFormat('en-US', { style: 'percent', maximumFractionDigits: 1 });
@@ -86,10 +53,7 @@ export function shareText(value, total) {
     return share > 0 && share < .001 ? '<0.1%' : percent(share);
 }
 
-
-// ============================================================================
-// COLORS AND LABELS
-// ============================================================================
+// Colors and labels
 
 export const palette = ['#1b365d', '#888574', '#c6d5e5'];
 export const AHEAD = '#1b365d';
@@ -125,10 +89,7 @@ export function describeCell(d) {
         (d.sparse && d.total ? '\nSmall sample' : '');
 }
 
-
-// ============================================================================
-// SMALL D3 HELPERS
-// ============================================================================
+// Small d3 helpers
 
 // Set the text of the element with this id
 export const text = (id, value) => d3.select('#' + id).text(value);
@@ -171,10 +132,7 @@ export function pairButtons(container, pairs) {
         .on('click', (event, pair) => announce('pair', pair));
 }
 
-
-// ============================================================================
-// TOOLTIP
-// ============================================================================
+// Tooltip
 
 const tip = d3.select('#chart-tip');
 
@@ -212,10 +170,7 @@ export function inspectMarks(selection, label, onHighlight = () => {}) {
 
 d3.select(window).on('scroll.tip', hideTip, { passive: true });
 
-
-// ============================================================================
-// LINKING CHARTS
-// ============================================================================
+// Linking charts
 
 const channels = new Map();
 

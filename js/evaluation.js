@@ -1,20 +1,5 @@
-// ============================================================================
-// EVALUATION.JS - Section 4 (continued): How often was each rule right?
-// ============================================================================
-// Question: does adding review counts pick the later leader more often?
-//
-// Accuracy cards for both rules, a small line chart of accuracy by benchmark
-// weight (how we chose the weight), a bar of the picks that changed, and the
-// methodology notes in the footer.
-//
-// Interactions:
-//   - hover or focus a weight point: tooltip with its exact accuracy
-//   - "See example pairs where the rules disagreed": buttons that announce('pair')
-//
-// Read more:
-//   Point scales https://d3js.org/d3-scale/point
-//   Line shapes  https://d3js.org/d3-shape/line
-// ============================================================================
+// Section 4, continued - how often each rule picked the later leader, how the benchmark weight
+// was chosen, and the methodology notes that print in the footer.
 
 import {
     story, n, percent, accuracy, points, date, year, lastDay, AHEAD, reviewCounts,
@@ -24,10 +9,7 @@ import {
 const e = story.evaluation;
 const p = story.periods;
 
-
-// ============================================================================
-// ACCURACY CARDS
-// ============================================================================
+// Accuracy cards
 
 text('eval-period', 'Follow-up from ' + date(p.validation.start) + ' through ' + date(lastDay(p.validation.end)));
 text('all-scope', n(e.total) + ' pairs with an initial leader and a later leader.');
@@ -59,10 +41,7 @@ text('net-gain', diff
       n(Math.round(e.total / Math.abs(diff))) + ' decisions.'
     : 'Both rules got the same number of picks right.');
 
-
-// ============================================================================
-// WHEN THE PICK CHANGED
-// ============================================================================
+// When the pick changed
 
 d3.select('#changed-bar').property('hidden', !e.different);
 d3.select('#changed-outcomes').property('hidden', !e.different);
@@ -96,10 +75,7 @@ if (e.different) {
 d3.select('#disagreements').property('hidden', !e.disagreements.length);
 pairButtons(d3.select('#disagree-list'), e.disagreements);
 
-
-// ============================================================================
-// WHERE ADDING COUNTS HELPED MOST
-// ============================================================================
+// Where adding counts helped most
 
 const stableCells = story.cells.filter(c => !c.sparse && c.decisions >= story.minCell);
 const gain = c => (c.countCorrect - c.ratingCorrect) / c.decisions;
@@ -113,10 +89,7 @@ text('subgroup', best && gain(best) > 0
         ? 'Adding review counts improved accuracy in none of the groups with at least ' + story.minCell + ' scored pairs.'
         : 'Each group had fewer than ' + story.minCell + ' scored pairs.');
 
-
-// ============================================================================
-// WEIGHT CHART: development accuracy by benchmark weight
-// ============================================================================
+// Weight chart: development accuracy by benchmark weight
 
 const scores = e.trainingScores;
 const acc = d => d.correct / e.trainingTotal;
@@ -141,7 +114,7 @@ function drawWeight() {
 
     const svg = chart('weight-chart', width, height, 'Development accuracy by benchmark weight');
 
-    // ---- Axes ----
+    // Axes
     svg.append('g')
         .attr('class', 'axis grid')
         .attr('transform', `translate(${left}, 0)`)
@@ -152,7 +125,7 @@ function drawWeight() {
         .attr('transform', `translate(0, ${bottom})`)
         .call(d3.axisBottom(x).tickSize(4))
         .call(axis => axis.select('.domain').attr('stroke', '#8f8d82'));
-    // ---- Line ----
+    // Line
     svg.append('path')
         .datum(scores)
         .attr('fill', 'none')
@@ -160,7 +133,7 @@ function drawWeight() {
         .attr('stroke-width', 2)
         .attr('d', d3.line().x(d => x(d.weight)).y(d => y(acc(d))));
 
-    // ---- Points (the chosen weight is larger and filled) ----
+    // Points (the chosen weight is larger and filled)
     const marks = svg.selectAll('.weight-point')
         .data(scores)
         .join('g')
@@ -195,10 +168,7 @@ function drawWeight() {
 drawWeight();
 onResize(drawWeight);
 
-
-// ============================================================================
-// METHODOLOGY (footer)
-// ============================================================================
+// Methodology (footer)
 
 const paragraphs = [
     (story.demo ? 'Demo data uses fictional restaurants and synthetic reviews. ' : '') +

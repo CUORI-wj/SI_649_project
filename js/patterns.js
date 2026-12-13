@@ -1,23 +1,5 @@
-// ============================================================================
-// PATTERNS.JS - Section 3: Close calls (heatmap + line chart)
-// ============================================================================
-// Question: in a close race, does the review count matter?
-//
-// Heatmap: columns = leader's head start, rows = leader's review count compared
-// with the challenger's. Color = share of leaders overtaken.
-// Line chart: the same nine numbers, one line per row, so the reader can see
-// how the share falls as the head start grows.
-//
-// Interactions:
-//   - click (or Enter/Space) a cell or a dot: select it; a second cell in the same
-//     column is added as a comparison (dashed outline)
-//   - hovering a cell highlights the matching dot, and the other way round
-//
-// Read more:
-//   Band scales https://d3js.org/d3-scale/band
-//   Point scales https://d3js.org/d3-scale/point
-//   Line shapes https://d3js.org/d3-shape/line
-// ============================================================================
+// Section 3 - close calls. A 3x3 heatmap of the nine groups, a line per review-count row, and
+// the text for whichever cells the reader selects.
 
 import {
     story, state, n, percent, points, color, heatMax, rowColors, rowLabelColors, rowPhrases, reviewCounts,
@@ -26,10 +8,7 @@ import {
 
 let heatCells;   // the 9 heatmap cell groups (kept so other functions can restyle them)
 
-
-// ============================================================================
-// LEGEND (once)
-// ============================================================================
+// Legend (once)
 
 d3.select('#heat-scale')
     .append('svg')
@@ -46,10 +25,7 @@ d3.select('#heat-scale')
 text('scale-high', percent(heatMax));
 d3.select('#sparse-key').property('hidden', !story.cells.some(d => d.sparse));
 
-
-// ============================================================================
-// SELECTION LOGIC
-// ============================================================================
+// Selection logic
 
 // Pick a primary cell in a column, and the opposite row as the comparison
 function selectColumn(col, row) {
@@ -94,10 +70,7 @@ const onKey = select => (event, d) => {
     }
 };
 
-
-// ============================================================================
-// HEATMAP
-// ============================================================================
+// Heatmap
 
 function drawHeat() {
     const width = Math.max(275, Math.round(widthOf('heat-chart')));
@@ -113,7 +86,7 @@ function drawHeat() {
 
     const svg = chart('heat-chart', width, height, 'Share of leaders overtaken, by head start and relative review count');
 
-    // ---- Column and row labels ----
+    // Column and row labels
     svg.append('text')
         .attr('x', left)
         .attr('y', 15)
@@ -145,7 +118,7 @@ function drawHeat() {
         .attr('class', 'row-ratio')
         .text((d, i) => ['< ½ as many', '½–2× as many', '> 2× as many'][i]);
 
-    // ---- Hatch pattern for small samples ----
+    // Hatch pattern for small samples
     svg.append('defs')
         .append('pattern')
         .attr('id', 'heat-hatch')
@@ -159,7 +132,7 @@ function drawHeat() {
         .attr('stroke-width', 1)
         .attr('opacity', .35);
 
-    // ---- Cells ----
+    // Cells
     heatCells = svg.selectAll('.heat-cell')
         .data(story.cells)
         .join('g')
@@ -221,10 +194,7 @@ function markHeat() {
         .attr('stroke-dasharray', (d, i) => i === state.compare ? '5 2.5' : null);
 }
 
-
-// ============================================================================
-// LINE CHART: share overtaken as the head start grows
-// ============================================================================
+// Line chart: share overtaken as the head start grows
 
 // Push labels apart so they do not overlap
 function dodge(positions, spacing, low, high) {
@@ -264,7 +234,7 @@ function drawColumn() {
         .attr('rx', 4)
         .attr('fill', '#ece8dc');
 
-    // ---- Axes ----
+    // Axes
     svg.append('g')
         .attr('class', 'axis grid')
         .attr('transform', `translate(${left}, 0)`)
@@ -277,7 +247,7 @@ function drawColumn() {
             .tickFormat(i => compact ? ['<0.25', '0.25–0.50', '≥0.50'][i] : story.gaps[i] + ' stars'))
         .call(axis => axis.select('.domain').attr('stroke', '#8f8d82'));
 
-    // ---- One line per review-count row ----
+    // One line per review-count row
     const rows = [0, 1, 2].map(row => story.cells
         .filter(c => c.row === row && c.rate != null)
         .sort((a, b) => a.col - b.col));
@@ -305,7 +275,7 @@ function drawColumn() {
             ? ['Fewer', 'Similar', 'More'][i]
             : ['Leader: fewer reviews', 'Similar counts', 'Leader: more reviews'][i]);
 
-    // ---- Dots (clickable, linked to the heatmap) ----
+    // Dots (clickable, linked to the heatmap)
     const dots = svg.selectAll('.comparison-bar')
         .data(story.cells.filter(c => c.rate != null))
         .join('g')
@@ -343,10 +313,7 @@ function drawColumn() {
     inspectMarks(dots, describeCell, highlightCell);
 }
 
-
-// ============================================================================
-// CELL REPORTS: text + example pairs for the selected cells
-// ============================================================================
+// Cell reports: text + example pairs for the selected cells
 
 function drawReports() {
     const selected = [state.primary];
@@ -387,10 +354,7 @@ function drawReports() {
     }
 }
 
-
-// ============================================================================
-// UPDATE (after every selection change)
-// ============================================================================
+// Update (after every selection change)
 
 function update() {
     markHeat();
